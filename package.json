@@ -1,0 +1,25 @@
+{
+  "name": "envios-kafka",
+  "version": "1.0.0",
+  "description": "Seguimiento de envios con Apache Kafka",
+  "scripts": {
+    "produce": "tsx src/cli/produce.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@12.21.0",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "kafkajs": "^2.2.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}

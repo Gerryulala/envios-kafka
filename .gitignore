@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.env
+*.log
+logs/
+
+# Nunca subir llaves ni keystores
+*.pem
+*.key
+*.p12
+*.jks
