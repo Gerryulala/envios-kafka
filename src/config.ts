@@ -25,14 +25,19 @@ const env = z
     // Reintentos: número máximo de reintentos y base del backoff exponencial.
     RETRY_MAX_ATTEMPTS: z.coerce.number().int().positive().default(3),
     RETRY_BASE_DELAY_MS: z.coerce.number().int().positive().default(1000),
+    // Nombres de tópicos (se sobrescriben en los tests para aislar los datos).
+    TOPIC_EVENTS: z.string().default('shipments.events'),
+    TOPIC_LATEST: z.string().default('shipments.latest'),
+    TOPIC_RETRY: z.string().default('shipments.events.retry'),
+    TOPIC_DLT: z.string().default('shipments.events.dlt'),
   })
   .parse(process.env);
 
 export const topics = {
-  events: 'shipments.events',
-  latest: 'shipments.latest',
-  retry: 'shipments.events.retry',
-  dlt: 'shipments.events.dlt',
+  events: env.TOPIC_EVENTS,
+  latest: env.TOPIC_LATEST,
+  retry: env.TOPIC_RETRY,
+  dlt: env.TOPIC_DLT,
 } as const;
 
 export const config = {

@@ -6,6 +6,9 @@
     "produce": "tsx src/cli/produce.ts",
     "consume:state": "tsx src/cli/consume-state.ts",
     "consume:state-retry": "tsx src/cli/consume-state-retry.ts",
+    "consume:alerts": "tsx src/cli/consume-alerts.ts",
+    "rebuild": "tsx src/cli/rebuild.ts",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [],
@@ -24,6 +27,7 @@
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "tsx": "^4.23.16",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

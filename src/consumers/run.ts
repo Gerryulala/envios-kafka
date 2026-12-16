@@ -9,8 +9,13 @@ import { createProducer } from '../producer.js';
 import { sleep } from '../utils.js';
 import { HEADERS, errorText, headerToString, sendToDlt, sendToRetry } from './failures.js';
 
+export interface ProcessContext {
+  groupId: string;
+  producer: Producer;
+}
+
 // Procesa un evento válido y devuelve una descripción corta del resultado (para el log).
-export type ProcessEvent = (event: ShipmentEvent, ctx: { groupId: string; producer: Producer }) => Promise<string>;
+export type ProcessEvent = (event: ShipmentEvent, ctx: ProcessContext) => Promise<string>;
 
 export interface RunConsumerOptions {
   instanceId: string;

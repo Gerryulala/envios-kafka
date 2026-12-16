@@ -20,3 +20,11 @@ CREATE TABLE IF NOT EXISTS package_state (
   note          TEXT,
   updated_at    TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Alertas generadas por el consumidor de alertas ante una incidencia.
+CREATE TABLE IF NOT EXISTS alerts (
+  id          BIGSERIAL PRIMARY KEY,
+  tracking_id TEXT        NOT NULL,
+  event_id    UUID        NOT NULL,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);

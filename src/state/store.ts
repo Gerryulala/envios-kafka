@@ -1,12 +1,7 @@
-import type { Producer } from 'kafkajs';
 import { topics } from '../config.js';
+import type { ProcessContext } from '../consumers/run.js';
 import { pool } from '../db.js';
 import type { ShipmentEvent, ShipmentState } from '../events/schema.js';
-
-export interface ProcessContext {
-  groupId: string;
-  producer: Producer;
-}
 
 // 'applied'   el evento avanzó el estado y se publicó en shipments.latest
 // 'duplicate' el eventId ya se había procesado; no se hizo nada
