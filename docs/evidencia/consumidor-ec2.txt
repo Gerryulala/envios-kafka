@@ -1,0 +1,13 @@
+2026-12-16T01:27:13.717Z [consume-1] grupo envios-state, tópico shipments.events
+{"level":"INFO","timestamp":"2026-12-16T01:27:13.719Z","logger":"kafkajs","message":"[Consumer] Starting","groupId":"envios-state"}
+2026-12-16T01:27:14.966Z [consume-1] rebalanceo: particiones asignadas [0, 1, 2, 3, 4, 5]
+{"level":"INFO","timestamp":"2026-12-16T01:27:14.967Z","logger":"kafkajs","message":"[ConsumerGroup] Consumer has joined the group","groupId":"envios-state","memberId":"consume-1-6a47d7b5-518d-4e0a-a732-71d5ad396255","leaderId":"consume-1-6a47d7b5-518d-4e0a-a732-71d5ad396255","isLeader":true,"memberAssignment":{"shipments.events":[0,1,2,3,4,5]},"groupProtocol":"RoundRobinAssigner","duration":1244}
+2026-12-16T01:27:15.896Z [consume-1] shipments.events[3]@0 TRK-1001 RECOLECTADO -> applied
+2026-12-16T01:27:16.079Z [consume-1] shipments.events[3]@1 TRK-1001 EN_TRANSITO -> applied
+2026-12-16T01:27:16.239Z [consume-1] shipments.events[3]@2 TRK-1001 ENTREGADO -> applied
+2026-12-16T01:27:16.399Z [consume-1] shipments.events[1]@0 TRK-1003 RECOLECTADO -> applied
+2026-12-16T01:27:16.556Z [consume-1] shipments.events[1]@1 TRK-1003 EN_TRANSITO -> applied
+2026-12-16T01:27:16.714Z [consume-1] shipments.events[1]@2 TRK-1003 ENTREGADO -> applied
+2026-12-16T01:27:16.956Z [consume-1] shipments.events[2]@0 TRK-1002 RECOLECTADO -> applied
+2026-12-16T01:27:17.124Z [consume-1] shipments.events[2]@1 TRK-1002 EN_TRANSITO -> applied
+2026-12-16T01:27:17.288Z [consume-1] shipments.events[2]@2 TRK-1002 ENTREGADO -> applied

@@ -10,3 +10,4 @@ logs/
 *.key
 *.p12
 *.jks
+certs/

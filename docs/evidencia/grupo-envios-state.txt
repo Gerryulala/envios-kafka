@@ -1,0 +1,15 @@
+# Grupo envios-state en el broker de EC2 (lag 0 tras procesar)
+
+```
+GROUP           TOPIC            PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG
+envios-state    shipments.events 5          -               0               -
+envios-state    shipments.events 4          -               0               -
+envios-state    shipments.events 3          3               3               0
+envios-state    shipments.events 2          3               3               0
+envios-state    shipments.events 1          3               3               0
+envios-state    shipments.events 0          -               0               -
+```
+
+Los tres paquetes de la demo cayeron en las particiones 1, 2 y 3 (3 eventos cada uno).
+El consumidor conectó desde la IP pública de la máquina local por TLS + SASL/SCRAM
+y confirmó sus offsets (LAG = 0): commit manual después de procesar.
