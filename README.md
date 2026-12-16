@@ -40,6 +40,7 @@ pnpm produce --demo            # publica una secuencia de ejemplo
 pnpm consume:state             # consumidor de estado (3 instancias = 3 terminales)
 pnpm consume:state-retry       # consumidor de reintentos
 pnpm consume:alerts            # consumidor de alertas
+pnpm consume:stats             # entregas por hora (parte opcional)
 pnpm rebuild                   # reconstruye el estado y compara
 pnpm test                      # pruebas (orden, idempotencia, DLT)
 pnpm typecheck                 # verificación de tipos

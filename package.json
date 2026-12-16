@@ -7,6 +7,7 @@
     "consume:state": "tsx src/cli/consume-state.ts",
     "consume:state-retry": "tsx src/cli/consume-state-retry.ts",
     "consume:alerts": "tsx src/cli/consume-alerts.ts",
+    "consume:stats": "tsx src/cli/consume-stats.ts",
     "rebuild": "tsx src/cli/rebuild.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"

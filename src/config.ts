@@ -22,6 +22,7 @@ const env = z
     GROUP_STATE_RETRY: z.string().default('envios-state-retry'),
     GROUP_ALERTS: z.string().default('envios-alerts'),
     GROUP_REBUILD: z.string().default('envios-rebuild'),
+    GROUP_STATS: z.string().default('envios-stats'),
     // Reintentos: número máximo de reintentos y base del backoff exponencial.
     RETRY_MAX_ATTEMPTS: z.coerce.number().int().positive().default(3),
     RETRY_BASE_DELAY_MS: z.coerce.number().int().positive().default(1000),
@@ -65,6 +66,7 @@ export const config = {
     stateRetry: env.GROUP_STATE_RETRY,
     alerts: env.GROUP_ALERTS,
     rebuild: env.GROUP_REBUILD,
+    stats: env.GROUP_STATS,
   },
   retry: {
     maxAttempts: env.RETRY_MAX_ATTEMPTS,

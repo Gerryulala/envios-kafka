@@ -28,3 +28,9 @@ CREATE TABLE IF NOT EXISTS alerts (
   event_id    UUID        NOT NULL,
   created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Entregas por hora (ventana de tiempo): lo que llena el consumidor de estadísticas.
+CREATE TABLE IF NOT EXISTS deliveries_per_hour (
+  hour       TIMESTAMPTZ PRIMARY KEY,
+  deliveries BIGINT      NOT NULL DEFAULT 0
+);
