@@ -4,6 +4,8 @@
   "description": "Seguimiento de envios con Apache Kafka",
   "scripts": {
     "produce": "tsx src/cli/produce.ts",
+    "consume:state": "tsx src/cli/consume-state.ts",
+    "consume:state-retry": "tsx src/cli/consume-state-retry.ts",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [],
@@ -15,10 +17,12 @@
   "dependencies": {
     "dotenv": "^18.0.10",
     "kafkajs": "^2.2.4",
+    "pg": "^8.23.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   }

@@ -11,6 +11,20 @@ const env = z
     KAFKA_SSL_CA_PATH: z.string().optional(),
     KAFKA_SASL_USERNAME: z.string().optional(),
     KAFKA_SASL_PASSWORD: z.string().optional(),
+    // Postgres: idempotencia y último estado.
+    POSTGRES_HOST: z.string().default('localhost'),
+    POSTGRES_PORT: z.coerce.number().default(5433),
+    POSTGRES_DB: z.string().default('envios'),
+    POSTGRES_USER: z.string().default('envios'),
+    POSTGRES_PASSWORD: z.string(),
+    // Un grupo por consumidor: cada grupo recibe todos los eventos del tópico.
+    GROUP_STATE: z.string().default('envios-state'),
+    GROUP_STATE_RETRY: z.string().default('envios-state-retry'),
+    GROUP_ALERTS: z.string().default('envios-alerts'),
+    GROUP_REBUILD: z.string().default('envios-rebuild'),
+    // Reintentos: número máximo de reintentos y base del backoff exponencial.
+    RETRY_MAX_ATTEMPTS: z.coerce.number().int().positive().default(3),
+    RETRY_BASE_DELAY_MS: z.coerce.number().int().positive().default(1000),
   })
   .parse(process.env);
 
@@ -33,5 +47,22 @@ export const config = {
           password: env.KAFKA_SASL_PASSWORD ?? '',
         }
       : undefined,
+  },
+  postgres: {
+    host: env.POSTGRES_HOST,
+    port: env.POSTGRES_PORT,
+    database: env.POSTGRES_DB,
+    user: env.POSTGRES_USER,
+    password: env.POSTGRES_PASSWORD,
+  },
+  groups: {
+    state: env.GROUP_STATE,
+    stateRetry: env.GROUP_STATE_RETRY,
+    alerts: env.GROUP_ALERTS,
+    rebuild: env.GROUP_REBUILD,
+  },
+  retry: {
+    maxAttempts: env.RETRY_MAX_ATTEMPTS,
+    baseDelayMs: env.RETRY_BASE_DELAY_MS,
   },
 };

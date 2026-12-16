@@ -30,6 +30,8 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - postgres-data:/var/lib/postgresql/data
+      # Crea las tablas la primera vez que se inicializa el volumen.
+      - ./infra/init-db.sql:/docker-entrypoint-initdb.d/01-init-db.sql:ro
 
 volumes:
   postgres-data:
