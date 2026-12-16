@@ -1,0 +1,48 @@
+# Reparto de particiones y orden por paquete (3 instancias en el grupo envios-state)
+
+Tres instancias del consumidor de estado en el mismo grupo (`envios-state`), cada una con su
+INSTANCE_ID, sobre `shipments.events` (6 particiones). Luego se publicó `pnpm produce --demo`:
+tres paquetes con sus estados RECOLECTADO -> EN_TRANSITO -> ENTREGADO.
+
+## Rebalanceo
+
+La instancia 1 arranca sola y recibe las 6 particiones. Al unirse las instancias 2 y 3 se
+rebalancea y quedan 2 particiones por instancia:
+
+| Instancia | Particiones asignadas |
+|---|---|
+| consume-1 | [1, 5] |
+| consume-2 | [0, 3] |
+| consume-3 | [2, 4] |
+
+```
+consume-1  rebalanceo: particiones asignadas [0, 1, 2, 3, 4, 5]   (sola al inicio)
+consume-1  rebalanceo iniciado
+consume-1  rebalanceo: particiones asignadas [1, 5]
+consume-2  rebalanceo: particiones asignadas [0, 3]
+consume-3  rebalanceo: particiones asignadas [2, 4]
+```
+
+## Orden por paquete
+
+Cada paquete cae siempre en la misma partición y se procesa en orden de offset creciente
+(RECOLECTADO -> EN_TRANSITO -> ENTREGADO), aunque las tres particiones se procesen en paralelo
+en instancias distintas:
+
+```
+consume-2  shipments.events[3]@12 TRK-1001 RECOLECTADO -> applied
+consume-2  shipments.events[3]@13 TRK-1001 EN_TRANSITO  -> applied
+consume-2  shipments.events[3]@14 TRK-1001 ENTREGADO    -> applied
+
+consume-3  shipments.events[2]@16 TRK-1002 RECOLECTADO  -> applied
+consume-3  shipments.events[2]@17 TRK-1002 EN_TRANSITO  -> applied
+consume-3  shipments.events[2]@18 TRK-1002 ENTREGADO    -> applied
+
+consume-1  shipments.events[1]@14 TRK-1003 RECOLECTADO  -> applied
+consume-1  shipments.events[1]@15 TRK-1003 EN_TRANSITO  -> applied
+consume-1  shipments.events[1]@16 TRK-1003 ENTREGADO    -> applied
+```
+
+Cada paquete vive en una sola partición (1001 -> 3, 1002 -> 2, 1003 -> 1) y cada partición la
+procesa una sola instancia. El orden se conserva dentro de cada paquete; entre paquetes no hay
+orden (se procesan en paralelo).

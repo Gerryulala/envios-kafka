@@ -1,0 +1,75 @@
+# Reinicio de offsets, reproceso y reconstrucción (entorno local)
+
+Procedimiento de `docs/operacion.md` ejecutado sobre el grupo `envios-state` y el tópico
+`shipments.events` (6 particiones).
+
+## 1. Estado del grupo antes del reset (LAG = 0)
+
+```
+GROUP           TOPIC            PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG
+envios-state    shipments.events 4          2               2               0
+envios-state    shipments.events 2          19              19              0
+envios-state    shipments.events 3          15              15              0
+envios-state    shipments.events 0          4               4               0
+envios-state    shipments.events 5          4               4               0
+envios-state    shipments.events 1          17              17              0
+```
+
+## 2. Reset de offsets al inicio (consumidores detenidos)
+
+`kafka-consumer-groups.sh --bootstrap-server localhost:9092 --reset-offsets --group envios-state --topic shipments.events --to-earliest --execute`
+
+```
+GROUP                          TOPIC                          PARTITION  NEW-OFFSET
+envios-state                   shipments.events               5          0
+envios-state                   shipments.events               4          0
+envios-state                   shipments.events               3          0
+envios-state                   shipments.events               2          0
+envios-state                   shipments.events               1          0
+envios-state                   shipments.events               0          0
+```
+
+## 3. Reproceso (consumidor vuelve a leer desde el inicio)
+
+Se releyeron 63 eventos. La idempotencia y el control de eventos viejos absorbieron el
+reproceso sin degradar el estado:
+
+| Resultado | Eventos | Significado |
+|---|---|---|
+| `applied` | 12 | eventos de paquetes que faltaban en la BD (se truncó en la prueba de EC2) |
+| `duplicate` | 12 | `eventId` ya registrado en `processed_events`; no se hace nada |
+| `stale` | 36 | `occurredAt` más viejo que el estado actual; no lo sobrescribe |
+
+Ejemplos de la salida del consumidor:
+
+```
+[consume-reproceso] shipments.events[1]@9  TRK-1003 ENTREGADO    -> stale
+[consume-reproceso] shipments.events[1]@10 TRK-4001 RECOLECTADO  -> applied
+[consume-reproceso] shipments.events[1]@14 TRK-1003 RECOLECTADO  -> duplicate
+[consume-reproceso] shipments.events[1]@15 TRK-1003 EN_TRANSITO  -> duplicate
+```
+
+## 4. Reconstrucción desde `shipments.latest` (`pnpm rebuild`)
+
+El reconstructor lee `shipments.latest` desde el inicio, arma el estado por `trackingId` y lo
+compara con `package_state` en Postgres:
+
+```
+[rebuild] TRK-1001 OK
+[rebuild] TRK-1002 OK
+[rebuild] TRK-1003 OK
+[rebuild] TRK-2001 OK
+[rebuild] TRK-2002 OK
+[rebuild] TRK-2003 OK
+[rebuild] TRK-3001 OK
+[rebuild] TRK-3002 OK
+[rebuild] TRK-4001 OK
+[rebuild] TRK-4002 OK
+[rebuild] TRK-5001 OK
+[rebuild] TRK-6001 OK
+[rebuild] TRK-9999 OK
+[rebuild] reconstruidos=13 reales=13 diferencias=0
+```
+
+Resultado: **diferencias=0**. El estado reconstruido coincide con el real y el reproceso no
+cambió el resultado final.

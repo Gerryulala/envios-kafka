@@ -24,7 +24,7 @@
 El listener externo exige TLS y SCRAM; sin ambos no hay conexión. El listener interno queda en
 loopback para administración y nunca se expone.
 
-Los scripts están en `infra/aws/` (`certs.sh`, `docker-compose.yml`).
+Los scripts están en `infra/aws/` (`certs.sh`, `docker-compose.yml`, `kafka_server_jaas.conf` y `.env.example`).
 
 ## Costo estimado (us-east-2, verificar en la calculadora de AWS)
 

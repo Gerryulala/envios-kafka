@@ -36,15 +36,30 @@ prefijo `wsl `.
 ## Comandos
 
 ```powershell
-pnpm produce --demo            # publica una secuencia de ejemplo
-pnpm consume:state             # consumidor de estado (3 instancias = 3 terminales)
+pnpm produce --demo            # publica una secuencia de ejemplo (3 paquetes x 3 estados)
+pnpm produce --tracking TRK-9000 --status INCIDENCIA --repeat   # publica el MISMO evento dos veces
+pnpm produce --invalid         # publica un mensaje que no cumple el esquema (va al DLT)
+pnpm consume:state             # consumidor de estado
 pnpm consume:state-retry       # consumidor de reintentos
 pnpm consume:alerts            # consumidor de alertas
 pnpm consume:stats             # entregas por hora (parte opcional)
 pnpm rebuild                   # reconstruye el estado y compara
-pnpm test                      # pruebas (orden, idempotencia, DLT)
+pnpm test                      # pruebas (orden, idempotencia, DLT y ventanas)
 pnpm typecheck                 # verificación de tipos
 ```
+
+### Tres instancias del consumidor de estado (mismo grupo)
+
+En tres terminales distintas, cada una con su `INSTANCE_ID`:
+
+```powershell
+$env:INSTANCE_ID='1'; pnpm consume:state
+$env:INSTANCE_ID='2'; pnpm consume:state
+$env:INSTANCE_ID='3'; pnpm consume:state
+```
+
+Cada instancia imprime las particiones que le tocan en el rebalanceo. Con 6 particiones y
+3 instancias quedan 2 por instancia; al detener una, las suyas se reparten entre las demás.
 
 ## Despliegue en AWS
 
@@ -62,3 +77,7 @@ wsl docker compose down -v
 ```
 
 En AWS, terminar la instancia EC2 (y soltar la Elastic IP si se usó) para no generar costos.
+
+## Evidencia
+
+Las salidas de pruebas, reparto de particiones, tópicos y reconstrucción están en `docs/evidencia/`.

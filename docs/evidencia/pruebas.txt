@@ -1,0 +1,10 @@
+﻿ RUN  v5.1.2 C:/Users/gerar/Desktop/Proyectos/envios-kafka
+ Ô£ô test/dlt.test.ts > mensaje inv├ílido al DLT > un JSON inv├ílido se rechaza como PoisonMessageError 2ms
+ Ô£ô test/stats.test.ts > entregas por hora (ventanas de tiempo) > cuenta entregas por hora y descarta duplicados 73ms
+ Ô£ô test/idempotency.test.ts > idempotencia > un evento duplicado genera un solo efecto 101ms
+ Ô£ô test/dlt.test.ts > mensaje inv├ílido al DLT > el mensaje fallido llega al DLT con las cabeceras del error 5163ms
+ Ô£ô test/order.test.ts > orden por clave > los eventos del mismo paquete caen en la misma partici├│n y en orden 5180ms
+ Test Files  4 passed (4)
+      Tests  5 passed (5)
+   Start at  21:13:13
+   Duration  5.90s (tests 90%, import 8%, transform 1%)
